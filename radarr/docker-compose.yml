@@ -35,6 +35,12 @@ services:
     environment:
       - PGID=1000
       - PUID=1000
+    healthcheck:
+      test: ["CMD", "/usr/bin/test", "-d", "/media/incoming/movies"]
+      interval: 30s
+      timeout: 2s
+      retries: 60
+      start_period: 1s
 
   exporter:
     image: ghcr.io/onedr0p/exportarr:latest
