@@ -1,0 +1,32 @@
+configs:
+  ts-serve:
+    content: |
+      {"TCP":{"443":{"HTTPS":true},"80":{"HTTP":true}},
+      "Web":{"$${TS_CERT_DOMAIN}:443":
+          {"Handlers":{"/":
+          {"Proxy":"http://127.0.0.1:8945"}}},
+          "$${TS_CERT_DOMAIN}:80":
+          {"Handlers":{"/":
+          {"Proxy":"http://127.0.0.1:8945"}}}},
+      "AllowFunnel":{"$${TS_CERT_DOMAIN}:443":false}}
+
+services:
+  sidecar:
+    restart: always
+    extends:
+      file: ../sidecar-compose.yaml
+      service: .simple-sidecar
+    hostname: pinchflat
+
+  pinchflat-ngx:
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    environment:
+      TZ: America/Los_Angeles
+    network_mode: service:sidecar
+    volumes:
+      - "/volume1/config/pinchflat-ngx:/config"
+      - "/volume1/Media/video/Personal Videos:/downloads"
+    restart: always
+
+volumes:
+  tailscale-data:
