@@ -28,6 +28,7 @@ services:
     environment:
       - HISTER__SERVER__ADDRESS=0.0.0.0:4433
       - HISTER__SERVER__BASE_URL=https://hister.camel-tortoise.ts.net
+      - HISTER__SERVER__METRICS=true
     network_mode: service:sidecar
 
 volumes:
